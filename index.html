@@ -2,22 +2,63 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>Healthy Meal Suggestion</title>
+    <title>Healthy Food AI - ระบบแนะนำอาหาร</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <nav class="navbar">
+        <div class="logo">Healthy Food AI 🥗</div>
+        <ul class="nav-links">
+            <li onclick="showPage('home')">หน้าแรก (AI แนะนำ)</li>
+            <li onclick="showPage('bmi')">คำนวณ BMI</li>
+            <li onclick="showPage('search')">ค้นหาอาหาร</li>
+            <li class="login-btn" onclick="openLogin()">เข้าสู่ระบบ</li>
+        </ul>
+    </nav>
+
     <div class="container">
-        <h1>ระบบแนะนำอาหารสุขภาพ 🥗</h1>
-        <div class="input-group">
-            <input type="number" id="weight" placeholder="น้ำหนัก (kg)">
-            <input type="number" id="height" placeholder="ส่วนสูง (cm)">
-            <input type="number" id="age" placeholder="อายุ">
-            <button onclick="calculateAndRecommend()">แนะนำอาหาร</button>
-        </div>
         
-        <div id="result" class="result-area">
+        <section id="home-page" class="page">
+            <h1>เมนูแนะนำสำหรับคุณวันนี้ ✨</h1>
+            <div id="ai-random-menu" class="card">
+                <p>กำลังให้ AI เลือกเมนูที่ดีที่สุด...</p>
             </div>
+            <button onclick="getRandomMenu()" class="btn-refresh">สุ่มเมนูใหม่</button>
+        </section>
+
+        <section id="bmi-page" class="page" style="display:none;">
+            <div class="card">
+                <h2>คำนวณ BMI & รับคำแนะนำอาหาร</h2>
+                <div class="input-group">
+                    <input type="number" id="weight" placeholder="น้ำหนัก (กก.)">
+                    <input type="number" id="height" placeholder="ส่วนสูง (ซม.)">
+                    <button onclick="calculateBMI()" class="btn-primary">คำนวณและแนะนำอาหาร</button>
+                </div>
+                <div id="bmi-result"></div>
+            </div>
+        </section>
+
+        <section id="search-page" class="page" style="display:none;">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="พิมพ์ชื่ออาหารที่อยากทาน...">
+                <button onclick="searchFood()">ค้นหา</button>
+            </div>
+            <div id="search-results"></div>
+        </section>
+
     </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h3>เข้าสู่ระบบ</h3>
+            <input type="text" placeholder="ชื่อผู้ใช้">
+            <input type="password" placeholder="รหัสผ่าน">
+            <button onclick="closeLogin()">Login</button>
+            <button onclick="closeLogin()" class="btn-close">ปิด</button>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
